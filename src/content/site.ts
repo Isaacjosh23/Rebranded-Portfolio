@@ -4,7 +4,7 @@ export type NavLink = {
   number: string;
   label: string;
   href: `#${string}`;
-  isHighlighted?: boolean;
+  hasArrow?: boolean;
 };
 
 export const site = {
@@ -15,7 +15,7 @@ export const site = {
     links: [
       { number: "01", label: "Work", href: "#work" },
       { number: "02", label: "About", href: "#about" },
-      { number: "03", label: "Contact", href: "#contact", isHighlighted: true },
+      { number: "03", label: "Contact", href: "#contact", hasArrow: true },
     ] satisfies NavLink[],
     menu: {
       label: "Mobile",
