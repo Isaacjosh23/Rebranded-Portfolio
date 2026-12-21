@@ -25,6 +25,12 @@ Only the **02 / After Hours** frames are in scope. Ignore every other design in 
 | Mobile Dark (390 px)   | `5:68`  |
 | Mobile Light           | `5:736` |
 
+**Approved changes to the design** (these override Figma and the PRD):
+
+- Mobile nav (below `lg`): one row with logo, theme toggle and a menu button; the links live in a full-screen menu instead of a second row.
+- The Dark/Light toggle shows moon and sun icons instead of text, with an indicator that slides between them.
+- Switching theme reveals the new theme as a circle growing from the centre of the viewport (View Transitions API; instant for reduced motion or unsupported browsers).
+
 When the PRD and Figma disagree on looks, Figma wins. When they disagree on behaviour, the PRD wins. If something is unclear, ask instead of inventing.
 
 ## Stack
@@ -97,26 +103,50 @@ Every feature (and any large ui component) follows this shape:
 features/selected-work/
   index.tsx                 entry point: composes the parts, owns state, exports the feature
   components/               the related parts the feature is broken into
-    project-card.tsx
-    card-terminal-preview.tsx
-    card-meta.tsx
-    project-grid.tsx
-  selected-work-context.tsx (only if needed) shares data with the parts
-  use-xxx.ts                (only if needed) feature-only hook
+    ProjectCard.tsx
+    CardTerminalPreview.tsx
+    CardMeta.tsx
+    ProjectGrid.tsx
+  SelectedWorkContext.tsx   (only if needed) shares data with the parts
+  useXxx.ts                 (only if needed) feature-only hook
   types.ts                  (only if needed) feature-only types
 ```
 
 - `index.tsx` is the only file other code imports. It composes the parts and holds the feature's state.
-- Each file in `components/` does one job and is named for it (kebab-case filename, PascalCase component).
+- Each file in `components/` does one job and is named for it.
 - When data needs to reach parts more than one level down, use a **React context** scoped to that feature (`<SelectedWorkProvider>` + `useSelectedWork()` hook that throws if used outside the provider). Don't pass the same prop through layers that don't use it.
 - Don't use context for data only one child needs: pass a prop. Don't make a global context for feature-only data.
 - Keep context values stable (`useMemo` for objects, `useCallback` for functions) so parts don't re-render needlessly.
 - A part that grows too big gets the same treatment: its own folder with `index.tsx` and its own `components/`.
-- One component per file. Named exports, except where Next.js requires a default export (`page.tsx`, `layout.tsx`).
+- One component per file. See **Naming, exports and imports** below.
+
+### Naming, exports and imports
+
+Follow this exactly (Joshua's house style):
+
+- **Component files are PascalCase and named after the component:** `NavLink.tsx`, `ThemeToggle.tsx`, `Hairline.tsx`. Keep names short and plain (`Logo`, not `SiteLogo`). The props type is `<Component>Props`.
+- **Declare, then default-export at the bottom.** No `export` keyword on the declaration:
+
+  ```tsx
+  type NavLinkProps = { link: NavLinkData };
+
+  function NavLink({ link }: NavLinkProps) {
+    return <a href={link.href}>{link.label}</a>;
+  }
+
+  export default NavLink;
+  ```
+
+- **Import components as defaults:** `import NavLink from "./NavLink";`, `import Hairline from "@/ui/Hairline";`.
+- **Feature entry:** the folder's `index.tsx` default-exports the feature (`import Navigation from "@/features/navigation";`). If a feature exposes more than one component, its `index.tsx` re-exports each by name: `export { default as ThemeToggle } from "./components/ThemeToggle";`, imported as `import { ThemeToggle } from "@/features/theme";`.
+- **Hooks** follow the same pattern, in camelCase files named after the hook: `useIsMounted.ts` with `export default useIsMounted;`.
+- **Context files** are PascalCase: `SelectedWorkContext.tsx`.
+- **Not components** (utilities, content, config, fonts, types) keep camelCase file names and named exports: `cn.ts` → `export function cn`, `site.ts` → `export const site`.
+- Next.js special files keep their required names (`page.tsx`, `layout.tsx`) and default exports.
 
 ### Clean code (from the `frontend-architecture` and `clean-code` skills)
 
-- **Components render; logic lives in hooks.** State, effects, timers and transforms go in a `use-*.ts` hook next to the component (or in `src/hooks/` if shared). A component with more than ~3 `useEffect`s or many `useState`s is doing too much.
+- **Components render; logic lives in hooks.** State, effects, timers and transforms go in a `useXxx.ts` hook next to the component (or in `src/hooks/` if shared). A component with more than ~3 `useEffect`s or many `useState`s is doing too much.
 - **State starts local** and only moves up when needed: `useState` → feature hook → feature context. No global store (Redux, Zustand) for this site.
 - **Props:** type them explicitly with a `type XxxProps`. Pass the object (`project={project}`), not seven loose fields. Prefer union types over enums.
 - **Naming:** intent-revealing names; booleans read as questions (`isMuted`, `hasUnlocked`); event handlers `handleX`, callback props `onX`; hooks start with `use`.
