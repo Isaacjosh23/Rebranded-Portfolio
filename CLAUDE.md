@@ -110,6 +110,39 @@ features/selected-work/
 - A part that grows too big gets the same treatment: its own folder with `index.tsx` and its own `components/`.
 - One component per file. Named exports, except where Next.js requires a default export (`page.tsx`, `layout.tsx`).
 
+### Clean code (from the `frontend-architecture` and `clean-code` skills)
+
+- **Components render; logic lives in hooks.** State, effects, timers and transforms go in a `use-*.ts` hook next to the component (or in `src/hooks/` if shared). A component with more than ~3 `useEffect`s or many `useState`s is doing too much.
+- **State starts local** and only moves up when needed: `useState` → feature hook → feature context. No global store (Redux, Zustand) for this site.
+- **Props:** type them explicitly with a `type XxxProps`. Pass the object (`project={project}`), not seven loose fields. Prefer union types over enums.
+- **Naming:** intent-revealing names; booleans read as questions (`isMuted`, `hasUnlocked`); event handlers `handleX`, callback props `onX`; hooks start with `use`.
+- **No magic numbers.** Timings, sizes and thresholds are named constants (e.g. `TYPE_SPEED_MS = 70` in the feature's config), so PRD values are easy to find and change.
+- **Flat over nested:** guard clauses and early returns, at most two levels of nesting. Functions do one thing.
+- **Tailwind class hygiene:** if a `className` runs past ~6 groups of utilities or repeats, extract a component or a variant. Conditional classes go through the `cn()` helper in `src/lib/cn.ts`, never long inline ternaries.
+- Use **container queries** (`@container`, `@md:`) for reusable `ui/` components so they adapt to their slot; use viewport breakpoints for page layout.
+- **YAGNI / KISS:** build only what the PRD asks for. No helper for a one-liner, no abstraction for a single use, no comments that repeat the code (comments explain _why_).
+- **Before editing a shared file** (`ui/`, `hooks/`, `lib/`, `content/`), find who imports it and update every caller in the same task. Never leave broken imports.
+
+## Skills to use (`.agents/skills/`)
+
+The ag-kit folder is local only (git-ignored). Read the relevant skill before the matching work. **This file wins wherever a skill disagrees.**
+
+| When you are…                                | Read                                                                                   | Notes for this project                                                                                         |
+| -------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Structuring a feature, splitting a component | `frontend-architecture/SKILL.md`                                                       | Folder layout comes from **Structure** above, not the skill's layer folders                                    |
+| Writing any code                             | `clean-code/SKILL.md`                                                                  | Summarised in **Clean code** above                                                                             |
+| Writing React / client components            | `nextjs-react-expert/` — `2-bundle-…`, `5-rerender-…`, `6-rendering-…`, `8-advanced-…` | Skip 1, 3, 4 and 9 (data fetching, server, `use cache`, PPR): the site is a static export with no server data  |
+| Writing Tailwind / tokens                    | `tailwind-patterns/SKILL.md`                                                           | Ignore its palette examples (`zinc-*`, `bg-white`) and `.dark` class strategy: use our tokens and `data-theme` |
+| Building UI to match Figma                   | `frontend-design/SKILL.md` (pre-flight check, accessibility, motion sections only)     | Don't use it to choose a visual direction: Figma "02 / After Hours" is fixed                                   |
+| Reviewing finished UI                        | `web-design-guidelines/SKILL.md`                                                       | Run as an audit after a section is built                                                                       |
+| SEO, meta, OG, JSON-LD (Launch milestone)    | `seo-fundamentals/SKILL.md`                                                            |                                                                                                                |
+| Measuring speed                              | `performance-profiling/SKILL.md`                                                       | Use `npm run lhci` and the build output                                                                        |
+| Writing Playwright tests                     | `webapp-testing/SKILL.md`, `testing-patterns/SKILL.md`                                 |                                                                                                                |
+| Finishing any task                           | `verify-changes/SKILL.md`, `lint-and-validate/SKILL.md`                                | Use our npm scripts                                                                                            |
+| Debugging                                    | `systematic-debugging/SKILL.md`                                                        |                                                                                                                |
+
+Python isn't installed on this machine, so the skills' `.py` audit scripts won't run. Use the npm scripts (`typecheck`, `lint`, `build`, `test:e2e`, `lhci`) instead.
+
 ## Design tokens (never hard-code colours)
 
 Every colour comes from a CSS variable defined per theme in `globals.css` and exposed to Tailwind:
