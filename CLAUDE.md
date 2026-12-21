@@ -29,7 +29,7 @@ Only the **02 / After Hours** frames are in scope. Ignore every other design in 
 
 - Mobile nav (below `lg`): one row with logo, theme toggle and a menu button; the links live in a full-screen menu instead of a second row.
 - The Dark/Light toggle shows moon and sun icons instead of text, with an indicator that slides between them.
-- Switching theme reveals the new theme as a circle growing from the centre of the viewport (View Transitions API; instant for reduced motion or unsupported browsers).
+- Switching theme reveals the new theme as a circle growing from the clicked toggle button out to the farthest screen corner (View Transitions API; instant for reduced motion or unsupported browsers).
 
 When the PRD and Figma disagree on looks, Figma wins. When they disagree on behaviour, the PRD wins. If something is unclear, ask instead of inventing.
 

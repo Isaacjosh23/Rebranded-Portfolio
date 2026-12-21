@@ -29,9 +29,10 @@ function ThemeToggle({ groupLabel, labels }: ThemeToggleProps) {
   const isMounted = useIsMounted();
   const switchTheme = useThemeTransition();
 
-  function handleSelect(theme: ThemeName) {
+  function handleSelect(theme: ThemeName, button: HTMLButtonElement) {
     if (theme === resolvedTheme) return;
-    switchTheme(theme);
+    const { left, top, width, height } = button.getBoundingClientRect();
+    switchTheme(theme, { x: left + width / 2, y: top + height / 2 });
   }
 
   return (
@@ -50,7 +51,7 @@ function ThemeToggle({ groupLabel, labels }: ThemeToggleProps) {
           type="button"
           aria-label={labels[name]}
           aria-pressed={isMounted ? resolvedTheme === name : undefined}
-          onClick={() => handleSelect(name)}
+          onClick={(event) => handleSelect(name, event.currentTarget)}
           className={cn(
             "rounded-toggle text-muted relative inline-flex h-11 w-14 items-center justify-center transition-colors duration-200 motion-reduce:transition-none lg:h-8 lg:w-12.25",
             ACTIVE_ICON[name],
