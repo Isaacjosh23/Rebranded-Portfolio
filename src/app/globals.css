@@ -42,6 +42,7 @@
 
 /* Tailwind's dark: variant follows data-theme, not the OS setting. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
 @theme inline {
   /* Colours: bg-bg, bg-surface, text-text, text-muted, text-accent, border-line ... */
@@ -103,6 +104,16 @@
   --text-lead: clamp(1rem, 0.95rem + 0.22vw, 1.125rem); /* 16 → 18 */
   --text-lead--line-height: 1.5;
 
+  /* Navigation (mono) */
+  --text-nav-logo: clamp(0.875rem, 0.82rem + 0.225vw, 1rem); /* 14 → 16 */
+  --text-nav-logo--line-height: 1.375;
+  --text-nav: clamp(0.75rem, 0.723rem + 0.112vw, 0.8125rem); /* 12 → 13 */
+  --text-nav--line-height: 1rem; /* 16px at both sizes, as in Figma */
+
+  /* Dark/Light toggle labels (Inter Medium) */
+  --text-toggle: 0.75rem; /* 12, mobile */
+  --text-toggle-lg: 0.6875rem; /* 11, desktop */
+
   /* Mono labels like "01 / SAMPLE PROJECTS" */
   --text-label: clamp(0.625rem, 0.57rem + 0.22vw, 0.75rem); /* 10 → 12 */
   --text-label--line-height: 1.25;
@@ -120,6 +131,16 @@
   html {
     background: var(--bg);
     color: var(--text);
+    /* In-page links land below the sticky nav (67px mobile, 83px desktop). */
+    scroll-padding-top: 4.25rem;
+
+    @variant lg {
+      scroll-padding-top: 5.25rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
@@ -134,5 +155,27 @@
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
+  }
+}
+
+/* Theme switch: the new theme grows as a circle from the viewport centre.
+   Started by useThemeTransition; skipped for reduced motion. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-reveal 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0% at 50% 50%);
+  }
+  to {
+    /* 72% of the reference radius reaches the viewport corners */
+    clip-path: circle(72% at 50% 50%);
   }
 }
