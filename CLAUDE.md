@@ -264,6 +264,28 @@ Stop and ask Joshua before you:
 - Mobile first. Breakpoints: mobile 320–767, `md` 768–1023, `lg` 1024+.
 - Must look right from 320 px to 1920 px. Match Figma at 1280 px and 390 px.
 
+## Build order (section by section)
+
+The site is built **one section at a time, top to bottom, starting with the navigation bar**. Finish a section before starting the next.
+
+1. **Navigation** — logo, links, Dark/Light toggle, hairline; sticky with blurred background
+2. **Hero** — eyebrow, headline, intro, buttons, terminal window
+3. **Tech stack marquee** (new section, not in Figma)
+4. **Selected work** — section heading and project cards
+5. **About** — label, statement, stack line
+6. **Contact and footer** — tinted band, Email button, footer links
+7. **Sound toggle** — fixed button, bottom-right
+8. **Technical breakdown modal** (F8) — after the project cards exist
+
+For each section:
+
+- Build the static layout first, matching Figma in all four variants (Desktop Dark, Desktop Light, Mobile Dark, Mobile Light). Pull exact sizes and spacing for that section from its Figma node before coding.
+- Its shared pieces go into `ui/` as they are needed (e.g. `Button` while building the hero), not all up front.
+- Check it in the browser at 390 px and 1280 px in both themes, then show Joshua and wait for an OK before moving on.
+- Work on a `feature/<section>` branch off `dev` (e.g. `feature/navigation`) and merge back to `dev` when the section is approved.
+
+Motion, typing and sound (PRD milestones 3 to 5) are layered on only after **all** sections are built statically and approved, so the design match is locked first.
+
 ## Workflow
 
 - Commands: `npm run dev`, `npm run build`, `npm run lint`, `npm run typecheck`, `npm run format`, `npm run test:e2e`, `npm run lhci`.
