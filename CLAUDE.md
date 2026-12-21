@@ -3,7 +3,9 @@
 Joshua's single-page developer portfolio, built from the Figma design **"02 / After Hours"**.
 Read this file before every task. These rules win over general habits.
 
-@AGENTS.md
+This project uses Next.js 16, which has breaking changes. Read the relevant guide in `node_modules/next/dist/docs/` before writing Next.js code, and heed deprecation notices.
+
+The same rules are in `AGENTS.md` for other AI tools. **Keep CLAUDE.md and AGENTS.md in sync:** any rule change goes into both files.
 
 ## Sources of truth
 
@@ -236,6 +238,7 @@ Stop and ask Joshua before you:
 - Write or replace real content (bio, project descriptions, phrases, links). Placeholders are fine.
 - Add a new section, route or feature not in the PRD.
 - Delete files or folders you didn't create in the current task.
+- Make a git commit. Show what changed and the proposed commit message, then wait for a yes.
 - Push to a remote, create a pull request, deploy, or change hosting, domain or analytics settings.
 - Change `next.config.ts`, ESLint, Prettier, TypeScript or Tailwind configuration.
 
@@ -264,5 +267,5 @@ Stop and ask Joshua before you:
 - Commands: `npm run dev`, `npm run build`, `npm run lint`, `npm run typecheck`, `npm run format`, `npm run test:e2e`, `npm run lhci`.
 - Before calling a task done: `npm run typecheck`, `npm run lint` and `npm run build` all pass, and the change has been looked at in the browser in **both themes** and at **mobile and desktop** widths.
 - Build in the PRD's milestone order: Setup → Static build → Typing → Motion → Audio → Launch. Don't layer motion or sound onto a section before its static layout matches Figma.
-- Small, focused commits with clear messages. Don't commit secrets or `.env*` files.
+- Commit only after Joshua says yes (see **Ask me first**). Keep commits small and focused with clear messages. Don't commit secrets or `.env*` files.
 - Keep components small and readable; prefer composition over props explosions. Server components by default; add `"use client"` only where state, effects or browser APIs are needed.
