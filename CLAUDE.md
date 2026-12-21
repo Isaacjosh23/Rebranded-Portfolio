@@ -41,20 +41,74 @@ When the PRD and Figma disagree on looks, Figma wins. When they disagree on beha
 
 Do not add a dependency without saying why, and check its gzipped size first. First-load JS budget is **under 150 KB gzipped** (audio excluded).
 
-## Folder layout
+## Structure
+
+### Feature first
+
+Code is grouped by **feature** (a section or capability of the site), not by file type. Everything a feature needs lives in its own folder. Code moves to a shared folder only when two or more features use it.
 
 ```
 src/
-  app/            layout.tsx, page.tsx, globals.css (tokens), work/[slug] for breakdown deep links
-  components/     one component per file, PascalCase names, kebab-case filenames
-  content/        site.ts, stack.ts, projects.ts — ALL copy lives here
-  hooks/          useTypewriter, useReducedMotion helpers, etc.
-  lib/            fonts.ts, audio manager, utilities
+  app/              routes only: layout.tsx, page.tsx, globals.css (tokens), work/[slug]
+  features/         one folder per feature
+    navigation/
+    hero/
+    stack-marquee/
+    selected-work/
+    project-breakdown/
+    about/
+    contact/
+    audio/          AudioProvider, sound toggle
+    theme/          ThemeProvider, theme toggle
+  ui/               shared, feature-agnostic building blocks (see below)
+  hooks/            shared hooks used by 2+ features (useTypewriter, useReducedMotion)
+  lib/              fonts.ts, utilities, helpers with no UI
+  content/          site.ts, stack.ts, projects.ts — ALL copy lives here
 public/
-  audio/          music and UI sounds (record source + licence in CREDITS.md)
-tests/            Playwright specs
-.agents/          ag-kit agents, skills and workflows
+  audio/            music and UI sounds (record source + licence in CREDITS.md)
+tests/              Playwright specs
+.agents/            ag-kit agents, skills and workflows
 ```
+
+- `app/page.tsx` only composes features (`<Hero />`, `<SelectedWork />` …). No layout or logic in route files.
+- A feature never imports from another feature's internal files. If two features need the same thing, move it to `ui/`, `hooks/` or `lib/`.
+- A hook, type or helper used by only one feature stays inside that feature's folder.
+
+### The `ui/` folder
+
+`src/ui/` holds shared, reusable components with no feature knowledge and no copy of their own: they take everything through props.
+
+- Examples: `Button` (primary pill, text link), `IconButton`, `Input`, `Textarea`, `Select`, `Checkbox`, `Chip`, `Hairline`, `SectionLabel` (`01 / SAMPLE PROJECTS`), `TerminalWindow`, `Dialog`, `Tooltip`, `VisuallyHidden`.
+- Each ui component has variants and sizes as typed props (e.g. `variant: "primary" | "text"`), styled only with design tokens.
+- Each one is keyboard accessible and has a visible focus ring out of the box.
+- Before building something inside a feature, check `ui/` first. Before adding a new ui component, check whether an existing one can take a variant instead.
+
+## How code is written (feature folder pattern)
+
+Keep files small. **No file should do too much.** When a component grows past about 150 lines, or holds more than one clear job, break it up. This is refactoring: splitting one large component into smaller, related parts without changing what it does.
+
+Every feature (and any large ui component) follows this shape:
+
+```
+features/selected-work/
+  index.tsx                 entry point: composes the parts, owns state, exports the feature
+  components/               the related parts the feature is broken into
+    project-card.tsx
+    card-terminal-preview.tsx
+    card-meta.tsx
+    project-grid.tsx
+  selected-work-context.tsx (only if needed) shares data with the parts
+  use-xxx.ts                (only if needed) feature-only hook
+  types.ts                  (only if needed) feature-only types
+```
+
+- `index.tsx` is the only file other code imports. It composes the parts and holds the feature's state.
+- Each file in `components/` does one job and is named for it (kebab-case filename, PascalCase component).
+- When data needs to reach parts more than one level down, use a **React context** scoped to that feature (`<SelectedWorkProvider>` + `useSelectedWork()` hook that throws if used outside the provider). Don't pass the same prop through layers that don't use it.
+- Don't use context for data only one child needs: pass a prop. Don't make a global context for feature-only data.
+- Keep context values stable (`useMemo` for objects, `useCallback` for functions) so parts don't re-render needlessly.
+- A part that grows too big gets the same treatment: its own folder with `index.tsx` and its own `components/`.
+- One component per file. Named exports, except where Next.js requires a default export (`page.tsx`, `layout.tsx`).
 
 ## Design tokens (never hard-code colours)
 
@@ -120,6 +174,52 @@ Every colour comes from a CSS variable defined per theme in `globals.css` and ex
 - Touch targets at least 44 × 44 px.
 - Animated typed text is `aria-hidden`; a visually hidden static version is read instead.
 - The breakdown modal is a real dialog: focus trap, Esc closes, focus returns to the trigger.
+
+## Performance
+
+Targets (from the PRD, must hold with all motion and sound on): Lighthouse mobile Performance 90+, Accessibility / Best Practices / SEO 95+, LCP under 2.5 s on 4G, CLS under 0.1, first-load JS under 150 KB gzipped (audio excluded).
+
+- **Server components by default.** Add `"use client"` only to the smallest part that needs state, effects or browser APIs, never to a whole section or page. Push client boundaries down to the leaves.
+- The page is static HTML (static export). The hero headline, intro and nav must be readable in the HTML before any JavaScript runs.
+- Lazy-load anything not needed for the first screen: the breakdown modal and its content, Lenis, the audio provider's Howler instances (`next/dynamic` or dynamic `import()`).
+- Import only what you use: named imports from `lucide-react` and Simple Icons (one icon per import), `motion/react` features you need. Never import a whole icon set.
+- Animate only `transform` and `opacity`; use IntersectionObserver, never scroll or resize listeners for visual effects. Use `will-change` only during an animation, never permanently.
+- Always-on loops (marquee, cursor) run in CSS, not JS. Typing loops pause when off-screen or the tab is hidden.
+- Reserve space for everything that loads or types in (fixed heights, `aspect-ratio`, width/height on images) so nothing shifts.
+- Fonts: only the weights the design uses, preloaded, `display: swap`, self-hosted.
+- Images: `next/image` with explicit width and height, AVIF/WebP, `priority` only on an above-the-fold image.
+- Audio loads after the page is interactive (on idle or first gesture), never in the critical path.
+- Avoid needless re-renders: stable context values, no new objects or functions in props of memoised children, state kept as low as possible.
+- After any change that adds a dependency or a client component, check the bundle in `npm run build` output and stay inside the 150 KB budget.
+
+## Ask me first
+
+Stop and ask Joshua before you:
+
+- Add, remove or upgrade a dependency (say why, what it costs in KB, and what the alternative is).
+- Change a design token value, font, breakpoint or anything that moves the look away from Figma.
+- Change behaviour the PRD defines (timings, sounds, autoplay, modal routing, reduced-motion fallbacks).
+- Change the folder structure or the feature folder pattern above.
+- Write or replace real content (bio, project descriptions, phrases, links). Placeholders are fine.
+- Add a new section, route or feature not in the PRD.
+- Delete files or folders you didn't create in the current task.
+- Push to a remote, create a pull request, deploy, or change hosting, domain or analytics settings.
+- Change `next.config.ts`, ESLint, Prettier, TypeScript or Tailwind configuration.
+
+## Never
+
+- Never hard-code colours, font sizes or radii in components: use the tokens.
+- Never put copy (text, links, project data) inside components: it goes in `src/content/`.
+- Never play sound before a user gesture, or ship an animation without a reduced-motion fallback.
+- Never load fonts, scripts or assets from a third-party CDN.
+- Never use `any`, `@ts-ignore`, or disable a lint rule to make an error go away without fixing the cause and explaining it.
+- Never add server-only code (API routes, server actions, `cookies()`, `headers()`): the site is a static export.
+- Never animate layout properties (width, height, top, left, margin, padding).
+- Never let a file grow into a wall of code: split it into a feature folder (see above).
+- Never import from another feature's internal files.
+- Never commit secrets, `.env*` files, or the `.next/` and `out/` folders.
+- Never edit files in `.agents/` or `node_modules/` unless asked.
+- Never mark a task done without running typecheck, lint and build, and looking at it in both themes on mobile and desktop.
 
 ## Responsiveness
 

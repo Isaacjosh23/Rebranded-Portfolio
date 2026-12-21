@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ThemeProvider } from "@/components/theme-provider";
+import { ThemeProvider } from "@/features/theme";
 import { inter, plexMono } from "@/lib/fonts";
 import "./globals.css";
 
