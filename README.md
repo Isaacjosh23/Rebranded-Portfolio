@@ -61,6 +61,8 @@ src/
 public/
   audio/        music and interface sounds
 tests/          Playwright specs
+docs/
+  PRD.md        product requirements (local only, git-ignored)
 ```
 
 ## Design tokens

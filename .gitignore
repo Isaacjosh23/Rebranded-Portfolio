@@ -42,3 +42,6 @@ next-env.d.ts
 
 # ag-kit agent templates and skills (local only)
 /.agents/
+
+# Local copy of the PRD (source of truth is the online doc)
+/docs/PRD.md

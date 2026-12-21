@@ -9,12 +9,12 @@ The same rules are in `AGENTS.md` for other AI tools. **Keep CLAUDE.md and AGENT
 
 ## Sources of truth
 
-| What                                                                    | Where                                                  |
-| ----------------------------------------------------------------------- | ------------------------------------------------------ |
-| Product requirements (features F1–F8, audio A1–A5, acceptance criteria) | PRD: https://claude.ai/artifact/TTw5fzXtHM21c65cASVzp8 |
-| Visual design                                                           | Figma file `jIrM0iKO6sJE5OdKhMPweY`, Page 1            |
-| Design tokens in code                                                   | `src/app/globals.css`                                  |
-| Agent templates and skills (ag-kit)                                     | `.agents/` (see `.agents/ARCHITECTURE.md`)             |
+| What                                                                    | Where                                                                                                       |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Product requirements (features F1–F8, audio A1–A5, acceptance criteria) | `docs/PRD.md` (local copy, git-ignored). Online original: https://claude.ai/artifact/TTw5fzXtHM21c65cASVzp8 |
+| Visual design                                                           | Figma file `jIrM0iKO6sJE5OdKhMPweY`, Page 1                                                                 |
+| Design tokens in code                                                   | `src/app/globals.css`                                                                                       |
+| Agent templates and skills (ag-kit)                                     | `.agents/` (see `.agents/ARCHITECTURE.md`)                                                                  |
 
 Only the **02 / After Hours** frames are in scope. Ignore every other design in the Figma file (Paper Edition, Studio Index, Oxblood Gallery, Signal Grid).
 
@@ -69,6 +69,8 @@ src/
 public/
   audio/            music and UI sounds (record source + licence in CREDITS.md)
 tests/              Playwright specs
+docs/
+  PRD.md            local copy of the PRD (git-ignored)
 .agents/            ag-kit agents, skills and workflows
 ```
 
@@ -267,5 +269,6 @@ Stop and ask Joshua before you:
 - Commands: `npm run dev`, `npm run build`, `npm run lint`, `npm run typecheck`, `npm run format`, `npm run test:e2e`, `npm run lhci`.
 - Before calling a task done: `npm run typecheck`, `npm run lint` and `npm run build` all pass, and the change has been looked at in the browser in **both themes** and at **mobile and desktop** widths.
 - Build in the PRD's milestone order: Setup → Static build → Typing → Motion → Audio → Launch. Don't layer motion or sound onto a section before its static layout matches Figma.
+- Branches: `main` holds released work; day-to-day work happens on `dev`. For a bigger piece (a section or milestone) branch off `dev` as `feature/<name>` and merge back when it passes the checks.
 - Commit only after Joshua says yes (see **Ask me first**). Keep commits small and focused with clear messages. Don't commit secrets or `.env*` files.
 - Keep components small and readable; prefer composition over props explosions. Server components by default; add `"use client"` only where state, effects or browser APIs are needed.
