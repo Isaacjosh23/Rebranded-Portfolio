@@ -75,6 +75,24 @@ export const site = {
       "I care about what happens after the page renders: keyboard navigation, loading and empty states, and component APIs that are easy to maintain.",
     stackLine: "React · TypeScript · CSS · Accessibility",
   },
+  contact: {
+    label: "03 / CONTACT",
+    heading: "Let’s work together.",
+    lead: "Have a role, project, or collaboration in mind?",
+    emailLabel: "Email me",
+    email: "workwithjoshuaaa@gmail.com",
+  },
+  footer: {
+    signature: "Joshua Ebhamen / Frontend engineer",
+    linksLabel: "Elsewhere",
+    links: [
+      { label: "GitHub", href: "https://github.com/isaacjosh23" },
+      {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/in/joshua-ebhamen-4904aa344",
+      },
+    ],
+  },
   breakdown: {
     tag: "SHELL",
     fileName: "breakdown.md",
