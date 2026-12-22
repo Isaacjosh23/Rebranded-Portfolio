@@ -156,6 +156,10 @@
     0.875rem
   ); /* 13 → 14 */
 
+  /* Mono meta line, 13px at every size (About label and stack line) */
+  --text-mono-sm: 0.8125rem; /* 13 */
+  --text-mono-sm--line-height: 1rem; /* 16 */
+
   /* Project cards */
   --text-card-preview: clamp(
     0.75rem,

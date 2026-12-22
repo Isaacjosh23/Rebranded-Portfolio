@@ -1,3 +1,4 @@
+import About from "@/features/about";
 import Hero from "@/features/hero";
 import Navigation from "@/features/navigation";
 import { BreakdownDialog } from "@/features/project-breakdown";
@@ -14,7 +15,7 @@ export default function Home() {
         <Hero />
         <StackMarquee />
         <SelectedWork />
-        <section id="about" aria-label="About" className="min-h-screen" />
+        <About />
         <section id="contact" aria-label="Contact" className="min-h-screen" />
       </main>
       <BreakdownDialog />
