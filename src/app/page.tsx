@@ -1,12 +1,11 @@
 import About from "@/features/about";
+import { Contact, Footer } from "@/features/contact";
 import Hero from "@/features/hero";
 import Navigation from "@/features/navigation";
 import { BreakdownDialog } from "@/features/project-breakdown";
 import SelectedWork from "@/features/selected-work";
 import StackMarquee from "@/features/stack-marquee";
 
-// Sections are added one by one (see Build order in CLAUDE.md).
-// The empty anchors below are temporary so the nav links have targets.
 export default function Home() {
   return (
     <>
@@ -16,8 +15,9 @@ export default function Home() {
         <StackMarquee />
         <SelectedWork />
         <About />
-        <section id="contact" aria-label="Contact" className="min-h-screen" />
+        <Contact />
       </main>
+      <Footer />
       <BreakdownDialog />
     </>
   );
