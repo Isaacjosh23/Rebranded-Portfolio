@@ -156,6 +156,29 @@
     0.875rem
   ); /* 13 → 14 */
 
+  /* Project cards */
+  --text-card-preview: clamp(
+    0.75rem,
+    0.695rem + 0.225vw,
+    0.875rem
+  ); /* 12 → 14, mono */
+  --text-card-preview--line-height: clamp(
+    1.0625rem,
+    1.008rem + 0.225vw,
+    1.1875rem
+  ); /* 17 → 19 */
+  --text-card-meta: 0.6875rem; /* 11, mono */
+  --text-card-meta--line-height: 0.875rem; /* 14 */
+  --text-card-body: 0.9375rem; /* 15 */
+  --text-card-body--line-height: 1.4375rem; /* 23 */
+  --text-card-link: 0.8125rem; /* 13 */
+  --text-card-link--line-height: 1rem; /* 16 */
+  --text-card-link--font-weight: 500;
+  --text-window-title-sm: 0.75rem; /* 12, card preview title bar */
+  --text-window-title-sm--line-height: 1.0625rem; /* 17 */
+  --text-window-tag-sm: 0.625rem; /* 10 */
+  --text-window-tag-sm--line-height: 0.9375rem; /* 15 */
+
   /* Motion */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
