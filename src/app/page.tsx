@@ -1,5 +1,7 @@
 import Hero from "@/features/hero";
 import Navigation from "@/features/navigation";
+import { BreakdownDialog } from "@/features/project-breakdown";
+import SelectedWork from "@/features/selected-work";
 import StackMarquee from "@/features/stack-marquee";
 
 // Sections are added one by one (see Build order in CLAUDE.md).
@@ -11,10 +13,11 @@ export default function Home() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <StackMarquee />
-        <section id="work" aria-label="Work" className="min-h-screen" />
+        <SelectedWork />
         <section id="about" aria-label="About" className="min-h-screen" />
         <section id="contact" aria-label="Contact" className="min-h-screen" />
       </main>
+      <BreakdownDialog />
     </>
   );
 }

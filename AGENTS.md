@@ -302,10 +302,10 @@ The site is built **one section at a time, top to bottom, starting with the navi
 2. **Hero** — eyebrow, headline, intro, buttons, terminal window
 3. **Tech stack marquee** (new section, not in Figma)
 4. **Selected work** — section heading and project cards
-5. **About** — label, statement, stack line
-6. **Contact and footer** — tinted band, Email button, footer links
-7. **Sound toggle** — fixed button, bottom-right
-8. **Technical breakdown modal** (F8) — after the project cards exist
+5. **Technical breakdown modal** (F8) — built straight after the cards (moved up at Joshua's request)
+6. **About** — label, statement, stack line
+7. **Contact and footer** — tinted band, Email button, footer links
+8. **Sound toggle** — fixed button, bottom-right
 
 For each section:
 
