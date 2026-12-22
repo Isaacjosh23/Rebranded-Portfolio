@@ -156,6 +156,12 @@
     0.875rem
   ); /* 13 → 14 */
 
+  /* Contact band: supporting line 16/20, mono label and footer 11 → 12 / 15 */
+  --text-contact-lead: 1rem;
+  --text-contact-lead--line-height: 1.25rem;
+  --text-footer: clamp(0.6875rem, 0.66rem + 0.11vw, 0.75rem);
+  --text-footer--line-height: 0.9375rem;
+
   /* Mono meta line, 13px at every size (About label and stack line) */
   --text-mono-sm: 0.8125rem; /* 13 */
   --text-mono-sm--line-height: 1rem; /* 16 */
