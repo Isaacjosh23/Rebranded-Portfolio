@@ -158,6 +158,15 @@
 
   /* Motion */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Stack marquee: about 36px per second, slow enough to read the chips */
+  --animate-marquee: marquee 120s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 @layer base {
