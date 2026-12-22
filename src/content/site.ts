@@ -58,18 +58,8 @@ export const site = {
       tag: "SHELL",
       prompt: "~ $",
       whoami: { command: "whoami", output: "frontend-engineer" },
-      // Typed one at a time under "cat stack.txt", then loops.
-      stack: {
-        command: "cat stack.txt",
-        lines: [
-          "React · Next.js",
-          "TypeScript · JavaScript",
-          "Tailwind CSS · CSS Modules",
-          "Motion · GSAP · Lenis",
-          "Accessibility · Performance",
-          "Node.js · Git · Vercel",
-        ],
-      },
+      // Lines typed under this command come from content/stack.ts.
+      stackCommand: "cat stack.txt",
       cursor: "▌",
     },
   },
