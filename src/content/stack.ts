@@ -26,7 +26,7 @@ export type StackItem = {
 
 export const stack = {
   heading: "My stack",
-  label: "01 / TOOLS I USE",
+  label: "TOOLS I USE",
   listLabel: "Tools I use",
   pauseLabel: "Pause the stack animation",
   playLabel: "Play the stack animation",

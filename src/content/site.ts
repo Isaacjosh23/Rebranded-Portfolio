@@ -65,9 +65,15 @@ export const site = {
   },
   work: {
     heading: "Selected work",
-    label: "02 / PROJECTS",
+    label: "01 / PROJECTS",
     previewTag: "SHELL",
     breakdownLabel: "Technical breakdown",
+  },
+  about: {
+    label: "02 / ABOUT",
+    statement:
+      "I care about what happens after the page renders: keyboard navigation, loading and empty states, and component APIs that are easy to maintain.",
+    stackLine: "React · TypeScript · CSS · Accessibility",
   },
   breakdown: {
     tag: "SHELL",
