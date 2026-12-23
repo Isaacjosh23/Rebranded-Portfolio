@@ -1,6 +1,8 @@
 import { site } from "@/content/site";
 import { stack } from "@/content/stack";
 import TerminalWindow from "@/ui/TerminalWindow";
+import CommandLine from "./components/CommandLine";
+import StackLines from "./components/StackLines";
 
 type Terminal = typeof site.hero.terminal;
 
@@ -8,23 +10,8 @@ type HeroTerminalProps = {
   terminal: Terminal;
 };
 
-type CommandLineProps = {
-  prompt: string;
-  command?: string;
-  cursor?: string;
-};
-
-function CommandLine({ prompt, command, cursor }: CommandLineProps) {
-  return (
-    <p className="text-text">
-      <span className="text-accent">{prompt} </span>
-      {command}
-      {cursor && <span className="text-accent">{cursor}</span>}
-    </p>
-  );
-}
-
-// Static shell session. The stack line will later type through every entry.
+// Shell session: whoami, then cat stack.txt typing through the stack, and an
+// empty prompt line at the bottom.
 function HeroTerminal({ terminal }: HeroTerminalProps) {
   const { prompt, whoami, stackCommand, cursor } = terminal;
 
@@ -38,8 +25,8 @@ function HeroTerminal({ terminal }: HeroTerminalProps) {
         <CommandLine prompt={prompt} command={whoami.command} />
         <p className="text-code">{whoami.output}</p>
         <CommandLine prompt={prompt} command={stackCommand} />
-        <p className="text-text">{stack.terminalLines[0]}</p>
-        <CommandLine prompt={prompt} cursor={cursor} />
+        <StackLines lines={stack.terminalLines} cursor={cursor} />
+        <CommandLine prompt={prompt} />
       </div>
     </TerminalWindow>
   );
