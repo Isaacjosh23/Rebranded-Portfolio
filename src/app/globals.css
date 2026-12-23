@@ -194,6 +194,13 @@
 
   /* Stack marquee: about 36px per second, slow enough to read the chips */
   --animate-marquee: marquee 120s linear infinite;
+  --animate-blink: blink 1s steps(1, end) infinite; /* 1 Hz cursor */
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
 
   @keyframes marquee {
     to {

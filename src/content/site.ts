@@ -10,7 +10,7 @@ export type NavLink = {
 export type HeroAction = {
   label: string;
   href: `#${string}`;
-  variant: "filled" | "text";
+  variant: "filled" | "outline" | "text";
 };
 
 export const site = {
@@ -50,8 +50,8 @@ export const site = {
     intro:
       "React, TypeScript and CSS. I turn browser behaviour into fast, accessible interfaces that feel good to use.",
     actions: [
-      { label: "Explore projects ↓", href: "#work", variant: "filled" },
-      { label: "Get in touch ↗", href: "#contact", variant: "text" },
+      { label: "Explore projects ↓", href: "#work", variant: "outline" },
+      { label: "Get in touch ↗", href: "#contact", variant: "filled" },
     ] satisfies HeroAction[],
     terminal: {
       title: ">_  ~/portfolio",
