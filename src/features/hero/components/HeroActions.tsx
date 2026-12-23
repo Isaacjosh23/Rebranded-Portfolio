@@ -9,7 +9,12 @@ function HeroActions({ actions }: HeroActionsProps) {
   return (
     <div className="flex flex-wrap items-center justify-center gap-2">
       {actions.map((action) => (
-        <Button key={action.href} href={action.href} variant={action.variant}>
+        <Button
+          key={action.href}
+          href={action.href}
+          variant={action.variant}
+          arrow={action.arrow}
+        >
           {action.label}
         </Button>
       ))}

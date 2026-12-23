@@ -1,5 +1,8 @@
 import type { Project } from "@/content/projects";
 import { BreakdownLink } from "@/features/project-breakdown";
+import { cn } from "@/lib/cn";
+import { TEXT_LINK, TEXT_LINK_LABEL } from "@/lib/textLink";
+import LinkArrow from "@/ui/LinkArrow";
 
 type CardDetailsProps = {
   project: Project;
@@ -20,10 +23,10 @@ function CardDetails({ project, breakdownLabel }: CardDetailsProps) {
         <h3 className="text-card-title text-text">{project.title}</h3>
         <BreakdownLink
           slug={project.slug}
-          className="text-card-link text-accent hover:underline"
+          className={cn(TEXT_LINK, "text-card-link text-accent")}
         >
-          {breakdownLabel}
-          <span aria-hidden="true"> ↗</span>
+          <span className={TEXT_LINK_LABEL}>{breakdownLabel}</span>
+          <LinkArrow distance="sm" />
         </BreakdownLink>
       </div>
       <p className="text-card-body text-muted max-w-125">

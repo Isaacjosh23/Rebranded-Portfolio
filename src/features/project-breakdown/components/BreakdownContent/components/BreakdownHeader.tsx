@@ -48,11 +48,16 @@ function BreakdownHeader({ project, titleId }: BreakdownHeaderProps) {
         {timeline && <MetaItem label={copy.timelineLabel} value={timeline} />}
       </dl>
       <div className="flex flex-wrap gap-2">
-        <Button href={project.links.live} isExternal>
-          {copy.liveLabel} <span aria-hidden="true">↗</span>
+        <Button href={project.links.live} arrow="up-right" isExternal>
+          {copy.liveLabel}
         </Button>
-        <Button href={project.links.source} variant="text" isExternal>
-          {copy.sourceLabel} <span aria-hidden="true">↗</span>
+        <Button
+          href={project.links.source}
+          variant="text"
+          arrow="up-right"
+          isExternal
+        >
+          {copy.sourceLabel}
         </Button>
       </div>
     </header>

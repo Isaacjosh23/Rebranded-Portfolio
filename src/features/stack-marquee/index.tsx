@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { stack } from "@/content/stack";
 import Chip from "@/ui/Chip";
+import Reveal from "@/ui/Reveal";
 import SectionHeading from "@/ui/SectionHeading";
 import MarqueeRow from "./components/MarqueeRow";
 import PauseButton from "./components/PauseButton";
@@ -26,18 +27,20 @@ function StackMarquee() {
     <section id="stack" aria-labelledby={HEADING_ID} className="pb-10 lg:pb-16">
       <div className="px-gutter lg:px-gutter-lg md:px-10">
         <div className="max-w-content mx-auto">
-          <SectionHeading
-            id={HEADING_ID}
-            title={stack.heading}
-            label={stack.label}
-          >
-            <PauseButton
-              isPaused={isPaused}
-              pauseLabel={stack.pauseLabel}
-              playLabel={stack.playLabel}
-              onClick={() => setIsPaused((wasPaused) => !wasPaused)}
-            />
-          </SectionHeading>
+          <Reveal>
+            <SectionHeading
+              id={HEADING_ID}
+              title={stack.heading}
+              label={stack.label}
+            >
+              <PauseButton
+                isPaused={isPaused}
+                pauseLabel={stack.pauseLabel}
+                playLabel={stack.playLabel}
+                onClick={() => setIsPaused((wasPaused) => !wasPaused)}
+              />
+            </SectionHeading>
+          </Reveal>
 
           <ul
             aria-label={stack.listLabel}
@@ -52,13 +55,15 @@ function StackMarquee() {
         </div>
       </div>
 
-      <div
-        aria-hidden="true"
-        className="flex flex-col gap-3 mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] pt-2 motion-reduce:hidden"
-      >
-        <MarqueeRow items={stack.items} isPaused={isPaused} />
-        <MarqueeRow items={OFFSET_ITEMS} isPaused={isPaused} isReversed />
-      </div>
+      <Reveal step={1}>
+        <div
+          aria-hidden="true"
+          className="flex flex-col gap-3 mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] pt-2 motion-reduce:hidden"
+        >
+          <MarqueeRow items={stack.items} isPaused={isPaused} />
+          <MarqueeRow items={OFFSET_ITEMS} isPaused={isPaused} isReversed />
+        </div>
+      </Reveal>
     </section>
   );
 }

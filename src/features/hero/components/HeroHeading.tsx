@@ -12,6 +12,8 @@ type HeroHeadingProps = {
   staticPhrase: string;
 };
 
+const CURSOR_CLASSES = "ml-[0.03em] h-[0.74em] w-[0.09em] bg-accent";
+
 const TEXT_CLASSES = "text-hero mx-auto block max-w-[8em] text-balance";
 
 // Screen readers get one stable sentence; the typed headline is decorative.
@@ -63,6 +65,18 @@ function HeroHeading({ label, phrases, staticPhrase }: HeroHeadingProps) {
           ref={textRef}
           className={cn(TEXT_CLASSES, "col-start-1 row-start-1 self-center")}
         >
+          {/* Until the script has measured the text, a blinking cursor sits in
+              the line so the headline is never blank while the page loads. */}
+          {!cursor && (
+            <span aria-hidden="true" className="relative inline-block w-0">
+              <span
+                className={cn(
+                  CURSOR_CLASSES,
+                  "animate-blink absolute bottom-[0.2em] left-0",
+                )}
+              />
+            </span>
+          )}
           {typed}
           {/* An empty span here changes how some lines balance, so skip it. */}
           {rest && <span className="invisible">{rest}</span>}
@@ -72,7 +86,8 @@ function HeroHeading({ label, phrases, staticPhrase }: HeroHeadingProps) {
         {!isReducedMotion && cursor && (
           <span
             className={cn(
-              "text-hero bg-accent absolute h-[0.74em] w-[0.09em]",
+              "text-hero absolute",
+              CURSOR_CLASSES,
               isIdle && "animate-blink motion-reduce:animate-none",
             )}
             style={{ left: cursor.left, top: cursor.top }}
