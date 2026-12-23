@@ -1,8 +1,10 @@
 import { site } from "@/content/site";
+import { TEXT_LINK_LABEL } from "@/lib/textLink";
 import Hairline from "@/ui/Hairline";
+import LinkArrow from "@/ui/LinkArrow";
 
 const LINK_CLASSES =
-  "inline-flex min-h-11 items-center text-muted transition-colors hover:text-accent lg:min-h-0";
+  "group inline-flex gap-1 min-h-11 items-center text-muted transition-colors hover:text-accent lg:min-h-0";
 
 // Continues the contact band: name and role, then GitHub and LinkedIn.
 function Footer() {
@@ -23,8 +25,8 @@ function Footer() {
                   rel="noreferrer"
                   className={LINK_CLASSES}
                 >
-                  {link.label}
-                  <span aria-hidden="true">&nbsp;↗</span>
+                  <span className={TEXT_LINK_LABEL}>{link.label}</span>
+                  <LinkArrow distance="sm" />
                 </a>
               </li>
             ))}
