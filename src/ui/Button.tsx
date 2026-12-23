@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 
 type ButtonProps = {
   href: string;
-  variant?: "filled" | "text";
+  variant?: keyof typeof VARIANTS;
   // Opens in a new tab (live demos, source code).
   isExternal?: boolean;
   className?: string;
@@ -12,6 +12,7 @@ type ButtonProps = {
 
 const VARIANTS = {
   filled: "bg-accent text-on-accent hover:bg-accent/85",
+  outline: "border border-accent text-accent hover:bg-accent/10",
   text: "text-accent hover:bg-accent/10",
 } as const;
 

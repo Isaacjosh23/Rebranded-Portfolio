@@ -19,7 +19,11 @@ function Hero() {
           <p className="text-eyebrow text-accent font-mono whitespace-pre">
             {hero.eyebrow}
           </p>
-          <HeroHeading label={hero.headingLabel} phrase={hero.staticPhrase} />
+          <HeroHeading
+            label={hero.headingLabel}
+            phrases={hero.phrases}
+            staticPhrase={hero.staticPhrase}
+          />
           <p className="text-lead text-muted max-w-125">{hero.intro}</p>
           <HeroActions actions={hero.actions} />
         </div>

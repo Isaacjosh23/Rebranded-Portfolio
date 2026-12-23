@@ -29,6 +29,8 @@ Only the **02 / After Hours** frames are in scope. Ignore every other design in 
 
 - Mobile nav (below `lg`): one row with logo, theme toggle and a menu button; the links live in a full-screen menu instead of a second row.
 - The Dark/Light toggle shows moon and sun icons instead of text, with an indicator that slides between them.
+- Hero buttons: "Get in touch" is the filled pill and "Explore projects" is outlined, since contact is the priority.
+- Hero headline cursor is a thin lime bar (the ▌ block is too heavy at that size); the terminal cursor sits on the typing line and follows the text.
 - Switching theme reveals the new theme as a circle growing from the clicked toggle button out to the farthest screen corner (View Transitions API; instant for reduced motion or unsupported browsers).
 
 When the PRD and Figma disagree on looks, Figma wins. When they disagree on behaviour, the PRD wins. If something is unclear, ask instead of inventing.
@@ -221,7 +223,7 @@ Every colour comes from a CSS variable defined per theme in `globals.css` and ex
 - Scroll reveals use IntersectionObserver (via Motion's `whileInView` or a `Reveal` wrapper), never scroll listeners. Reveal once.
 - Content must be visible with JavaScript off: apply the hidden start state only after hydration.
 - **Every animation needs a reduced-motion fallback** (`prefers-reduced-motion: reduce`): no typing, no sliding, no marquee drift, no autoplaying audio. See each feature's fallback in the PRD.
-- Typing loops (F1, F2) share one `useTypewriter` hook and pause when off-screen or when the tab is hidden.
+- Typing loops (F1, F2) share one `useTypewriter` hook. They keep running off-screen and in hidden tabs (Joshua's call).
 - No layout shift: typed headline and terminal reserve their final height.
 
 ## Audio rules
@@ -229,7 +231,7 @@ Every colour comes from a CSS variable defined per theme in `globals.css` and ex
 - All sound goes through one `AudioProvider` (Howler). Components call `play("click" | "whoosh" | "key")`; they never create `Howl` instances.
 - No sound before a user gesture (click, tap, key press). Music fades in on the first gesture.
 - Mute sets master gain to 0; it does not pause. Mute persists in localStorage. `M` toggles mute (ignored in inputs).
-- Hidden tab pauses music and typing; returning resumes with a 1 s fade unless muted.
+- Hidden tab pauses music; returning resumes with a 1 s fade unless muted. Typing keeps running.
 - Only the hero headline plays key sounds. The terminal types silently.
 - Audio loads after the page is interactive. Every file's source and licence goes in `CREDITS.md`.
 
@@ -251,7 +253,7 @@ Targets (from the PRD, must hold with all motion and sound on): Lighthouse mobil
 - Lazy-load anything not needed for the first screen: the breakdown modal and its content, Lenis, the audio provider's Howler instances (`next/dynamic` or dynamic `import()`).
 - Import only what you use: named imports from `lucide-react` and Simple Icons (one icon per import), `motion/react` features you need. Never import a whole icon set.
 - Animate only `transform` and `opacity`; use IntersectionObserver, never scroll or resize listeners for visual effects. Use `will-change` only during an animation, never permanently.
-- Always-on loops (marquee, cursor) run in CSS, not JS. Typing loops pause when off-screen or the tab is hidden.
+- Always-on loops (marquee, cursor) run in CSS, not JS.
 - Reserve space for everything that loads or types in (fixed heights, `aspect-ratio`, width/height on images) so nothing shifts.
 - Fonts: only the weights the design uses, preloaded, `display: swap`, self-hosted.
 - Images: `next/image` with explicit width and height, AVIF/WebP, `priority` only on an above-the-fold image.
