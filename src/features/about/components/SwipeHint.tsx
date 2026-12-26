@@ -9,23 +9,24 @@ function SwipeHint({ label }: SwipeHintProps) {
   return (
     <div aria-hidden="true" className="text-accent flex items-center gap-1.5">
       <svg
-        viewBox="0 0 48 20"
+        viewBox="0 0 64 28"
         fill="none"
         stroke="currentColor"
         strokeWidth={1.6}
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="h-5 w-12"
+        className="h-7 w-16"
       >
-        {/* A loose pen stroke that ends level, so the head lines up with it. */}
+        {/* A wavy pen stroke that curls into a loop halfway, waves again, then
+            ends level so the head lines up with it. */}
         <path
-          d="M2 12 C 9 4, 16 17, 24 10 C 30 5, 38 10, 46 10"
+          d="M2 17 C 6 11, 11 23, 16 17 C 20 12, 25 19, 30 16 C 38 12, 39 4, 33 4 C 26 4, 27 16, 37 17 C 43 18, 46 13, 51 15 C 55 17, 57 17, 61 17"
           pathLength={1}
           strokeDasharray={1}
           className="animate-arrow-draw motion-reduce:animate-none"
         />
         <path
-          d="M41 6 L46 10 L41 14"
+          d="M56 13 L61 17 L56 21"
           pathLength={1}
           strokeDasharray={1}
           className="animate-arrow-head motion-reduce:animate-none"

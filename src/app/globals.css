@@ -266,13 +266,13 @@
     }
   }
 
-  /* One 9 s loop: draw (about 1.7 s), hold about 5 s, fade, stay gone 2 s. */
+  /* One 9 s loop: draw (about 1.9 s), hold about 5 s, fade, stay gone 2 s. */
   @keyframes arrow-draw {
     0% {
       stroke-dashoffset: 1;
       opacity: 1;
     }
-    9%,
+    11%,
     75% {
       stroke-dashoffset: 0;
       opacity: 1;
@@ -286,11 +286,11 @@
 
   @keyframes arrow-head {
     0%,
-    9% {
+    11% {
       stroke-dashoffset: 1;
       opacity: 1;
     }
-    12.5%,
+    14.5%,
     75% {
       stroke-dashoffset: 0;
       opacity: 1;
@@ -306,11 +306,11 @@
      clip reaches past the box so Caveat's overhanging letters aren't cut. */
   @keyframes hand-write {
     0%,
-    12.5% {
+    14.5% {
       clip-path: inset(-30% 100% -30% 0);
       opacity: 1;
     }
-    19%,
+    21%,
     75% {
       clip-path: inset(-30% -30% -30% 0);
       opacity: 1;
