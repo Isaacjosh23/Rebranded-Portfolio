@@ -123,7 +123,5 @@ export const site = {
       results: "Results",
       nextSteps: "Next steps",
     },
-    previousLabel: "Previous project",
-    nextLabel: "Next project",
   },
 } as const;

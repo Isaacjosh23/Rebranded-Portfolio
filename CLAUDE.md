@@ -31,6 +31,9 @@ Only the **02 / After Hours** frames are in scope. Ignore every other design in 
 - The Dark/Light toggle shows moon and sun icons instead of text, with an indicator that slides between them.
 - Hero buttons: "Get in touch" is the filled pill and "Explore projects" is outlined, since contact is the priority.
 - Hero headline cursor is a thin lime bar (the ▌ block is too heavy at that size); the terminal cursor sits on the typing line and follows the text.
+- The breakdown modal shows only the project that was opened: no previous or next project buttons.
+- Faint HTML tags (`<h1>`, `</a>`, `<br />` ...) drift, spin and bob in empty space only, never over text and never in the footer: beside the hero, beside Selected work and under the About label on wide screens; in the side gutters and beside short label lines on smaller screens. Positions live in `src/content/floatingTags.ts`. Still for reduced motion.
+- No sound: the site has no music, interface sounds or sound toggle (Joshua's call; the PRD audio system and milestone 5 are dropped).
 - Switching theme reveals the new theme as a circle growing from the clicked toggle button out to the farthest screen corner (View Transitions API; instant for reduced motion or unsupported browsers).
 
 When the PRD and Figma disagree on looks, Figma wins. When they disagree on behaviour, the PRD wins. If something is unclear, ask instead of inventing.
@@ -43,13 +46,12 @@ When the PRD and Figma disagree on looks, Figma wins. When they disagree on beha
 - Tailwind CSS 4 (CSS-first config, there is no `tailwind.config.*`). Tokens live in `@theme` blocks in `globals.css`.
 - Motion (`motion/react`) for reveals and hovers. Plain CSS keyframes for always-on loops (marquee, cursor blink).
 - Lenis for optional smooth scroll (desktop only, off for reduced motion and touch).
-- Howler.js for all audio, through one `AudioProvider`.
 - next-themes for dark and light (`attribute="data-theme"`).
 - Icons: `lucide-react` for UI, `@icons-pack/react-simple-icons` for stack logos.
 - Analytics: `@vercel/analytics`.
 - Quality: ESLint + Prettier (with the Tailwind plugin), Playwright, Lighthouse CI.
 
-Do not add a dependency without saying why, and check its gzipped size first. First-load JS budget is **under 150 KB gzipped** (audio excluded).
+Do not add a dependency without saying why, and check its gzipped size first. First-load JS budget is **under 150 KB gzipped**.
 
 ## Structure
 
@@ -68,14 +70,11 @@ src/
     project-breakdown/
     about/
     contact/
-    audio/          AudioProvider, sound toggle
     theme/          ThemeProvider, theme toggle
   ui/               shared, feature-agnostic building blocks (see below)
   hooks/            shared hooks used by 2+ features (useTypewriter, useReducedMotion)
   lib/              fonts.ts, utilities, helpers with no UI
   content/          site.ts, stack.ts, projects.ts — ALL copy lives here
-public/
-  audio/            music and UI sounds (record source + licence in CREDITS.md)
 tests/              Playwright specs
 docs/
   PRD.md            local copy of the PRD (git-ignored)
@@ -222,18 +221,9 @@ Every colour comes from a CSS variable defined per theme in `globals.css` and ex
 - Animate only `transform` and `opacity`. No animating width, height, top, left or margin.
 - Scroll reveals use IntersectionObserver (via Motion's `whileInView` or a `Reveal` wrapper), never scroll listeners. Reveal once.
 - Content must be visible with JavaScript off: apply the hidden start state only after hydration.
-- **Every animation needs a reduced-motion fallback** (`prefers-reduced-motion: reduce`): no typing, no sliding, no marquee drift, no autoplaying audio. See each feature's fallback in the PRD.
+- **Every animation needs a reduced-motion fallback** (`prefers-reduced-motion: reduce`): no typing, no sliding, no marquee drift. See each feature's fallback in the PRD.
 - Typing loops (F1, F2) share one `useTypewriter` hook. They keep running off-screen and in hidden tabs (Joshua's call).
 - No layout shift: typed headline and terminal reserve their final height.
-
-## Audio rules
-
-- All sound goes through one `AudioProvider` (Howler). Components call `play("click" | "whoosh" | "key")`; they never create `Howl` instances.
-- No sound before a user gesture (click, tap, key press). Music fades in on the first gesture.
-- Mute sets master gain to 0; it does not pause. Mute persists in localStorage. `M` toggles mute (ignored in inputs).
-- Hidden tab pauses music; returning resumes with a 1 s fade unless muted. Typing keeps running.
-- Only the hero headline plays key sounds. The terminal types silently.
-- Audio loads after the page is interactive. Every file's source and licence goes in `CREDITS.md`.
 
 ## Accessibility (WCAG 2.2 AA)
 
@@ -246,18 +236,17 @@ Every colour comes from a CSS variable defined per theme in `globals.css` and ex
 
 ## Performance
 
-Targets (from the PRD, must hold with all motion and sound on): Lighthouse mobile Performance 90+, Accessibility / Best Practices / SEO 95+, LCP under 2.5 s on 4G, CLS under 0.1, first-load JS under 150 KB gzipped (audio excluded).
+Targets (from the PRD, must hold with all motion on): Lighthouse mobile Performance 90+, Accessibility / Best Practices / SEO 95+, LCP under 2.5 s on 4G, CLS under 0.1, first-load JS under 150 KB gzipped.
 
 - **Server components by default.** Add `"use client"` only to the smallest part that needs state, effects or browser APIs, never to a whole section or page. Push client boundaries down to the leaves.
 - The page is static HTML (static export). The hero headline, intro and nav must be readable in the HTML before any JavaScript runs.
-- Lazy-load anything not needed for the first screen: the breakdown modal and its content, Lenis, the audio provider's Howler instances (`next/dynamic` or dynamic `import()`).
+- Lazy-load anything not needed for the first screen: the breakdown modal and its content, Lenis (`next/dynamic` or dynamic `import()`).
 - Import only what you use: named imports from `lucide-react` and Simple Icons (one icon per import), `motion/react` features you need. Never import a whole icon set.
 - Animate only `transform` and `opacity`; use IntersectionObserver, never scroll or resize listeners for visual effects. Use `will-change` only during an animation, never permanently.
 - Always-on loops (marquee, cursor) run in CSS, not JS.
 - Reserve space for everything that loads or types in (fixed heights, `aspect-ratio`, width/height on images) so nothing shifts.
 - Fonts: only the weights the design uses, preloaded, `display: swap`, self-hosted.
 - Images: `next/image` with explicit width and height, AVIF/WebP, `priority` only on an above-the-fold image.
-- Audio loads after the page is interactive (on idle or first gesture), never in the critical path.
 - Avoid needless re-renders: stable context values, no new objects or functions in props of memoised children, state kept as low as possible.
 - After any change that adds a dependency or a client component, check the bundle in `npm run build` output and stay inside the 150 KB budget.
 
@@ -267,7 +256,7 @@ Stop and ask Joshua before you:
 
 - Add, remove or upgrade a dependency (say why, what it costs in KB, and what the alternative is).
 - Change a design token value, font, breakpoint or anything that moves the look away from Figma.
-- Change behaviour the PRD defines (timings, sounds, autoplay, modal routing, reduced-motion fallbacks).
+- Change behaviour the PRD defines (timings, modal routing, reduced-motion fallbacks).
 - Change the folder structure or the feature folder pattern above.
 - Write or replace real content (bio, project descriptions, phrases, links). Placeholders are fine.
 - Add a new section, route or feature not in the PRD.
@@ -280,7 +269,7 @@ Stop and ask Joshua before you:
 
 - Never hard-code colours, font sizes or radii in components: use the tokens.
 - Never put copy (text, links, project data) inside components: it goes in `src/content/`.
-- Never play sound before a user gesture, or ship an animation without a reduced-motion fallback.
+- Never ship an animation without a reduced-motion fallback.
 - Never load fonts, scripts or assets from a third-party CDN.
 - Never use `any`, `@ts-ignore`, or disable a lint rule to make an error go away without fixing the cause and explaining it.
 - Never add server-only code (API routes, server actions, `cookies()`, `headers()`): the site is a static export.
@@ -307,7 +296,6 @@ The site is built **one section at a time, top to bottom, starting with the navi
 5. **Technical breakdown modal** (F8) — built straight after the cards (moved up at Joshua's request)
 6. **About** — label, statement, stack line
 7. **Contact and footer** — tinted band, Email button, footer links
-8. **Sound toggle** — fixed button, bottom-right
 
 For each section:
 
@@ -316,13 +304,13 @@ For each section:
 - Check it in the browser at 390 px and 1280 px in both themes, then show Joshua and wait for an OK before moving on.
 - Work on a `feature/<section>` branch off `dev` (e.g. `feature/navigation`) and merge back to `dev` when the section is approved.
 
-Motion, typing and sound (PRD milestones 3 to 5) are layered on only after **all** sections are built statically and approved, so the design match is locked first.
+Motion and typing (PRD milestones 3 and 4) are layered on only after **all** sections are built statically and approved, so the design match is locked first.
 
 ## Workflow
 
 - Commands: `npm run dev`, `npm run build`, `npm run lint`, `npm run typecheck`, `npm run format`, `npm run test:e2e`, `npm run lhci`.
 - Before calling a task done: `npm run typecheck`, `npm run lint` and `npm run build` all pass, and the change has been looked at in the browser in **both themes** and at **mobile and desktop** widths.
-- Build in the PRD's milestone order: Setup → Static build → Typing → Motion → Audio → Launch. Don't layer motion or sound onto a section before its static layout matches Figma.
+- Build in the PRD's milestone order: Setup → Static build → Typing → Motion → Launch. Don't layer motion onto a section before its static layout matches Figma.
 - Branches: `main` holds released work; day-to-day work happens on `dev`. For a bigger piece (a section or milestone) branch off `dev` as `feature/<name>` and merge back when it passes the checks.
 - Commit only after Joshua says yes (see **Ask me first**). Keep commits small and focused with clear messages. Don't commit secrets or `.env*` files.
 - Keep components small and readable; prefer composition over props explosions. Server components by default; add `"use client"` only where state, effects or browser APIs are needed.

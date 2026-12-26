@@ -1,6 +1,6 @@
 # Rebranded Portfolio
 
-Joshua's developer portfolio: a single-page, terminal-flavoured site built from the Figma design **"02 / After Hours"**, in dark and light mode for desktop and mobile, with typing headlines, soft motion and an optional ambient sound layer.
+Joshua's developer portfolio: a single-page, terminal-flavoured site built from the Figma design **"02 / After Hours"**, in dark and light mode for desktop and mobile, with typing headlines and soft motion.
 
 > Status: **Setup done.** Next milestone: static build of all sections.
 
@@ -13,7 +13,6 @@ Joshua's developer portfolio: a single-page, terminal-flavoured site built from 
 | Styling       | [Tailwind CSS 4](https://tailwindcss.com) with CSS-variable design tokens |
 | Animation     | [Motion](https://motion.dev) + CSS keyframes                              |
 | Smooth scroll | [Lenis](https://lenis.darkroom.engineering) (desktop only)                |
-| Audio         | [Howler.js](https://howlerjs.com)                                         |
 | Theme         | [next-themes](https://github.com/pacocoursey/next-themes)                 |
 | Fonts         | Inter and IBM Plex Mono, self-hosted via `@fontsource`                    |
 | Icons         | [Lucide](https://lucide.dev), [Simple Icons](https://simpleicons.org)     |
@@ -53,13 +52,12 @@ Code is organised **feature first**. Each feature has an `index.tsx` entry and a
 ```
 src/
   app/          routes, root layout, globals.css (design tokens)
-  features/     one folder per feature (hero, selected-work, contact, theme, audio…)
+  features/     one folder per feature (hero, selected-work, contact, theme…)
   ui/           shared building blocks (buttons, inputs, chips, terminal window…)
   hooks/        hooks shared by two or more features
   lib/          fonts, cn() helper, utilities
   content/      all site copy: site.ts, stack.ts, projects.ts
 public/
-  audio/        music and interface sounds
 tests/          Playwright specs
 docs/
   PRD.md        product requirements (local only, git-ignored)
@@ -90,13 +88,8 @@ All text, links, projects and the tech stack live in `src/content/`. Updating th
 2. Static build: all sections in all four variants, matching Figma
 3. Typing: hero headline, terminal, stack marquee
 4. Motion: scroll reveals and micro-interactions
-5. Audio: music, interface sounds, mute toggle
-6. Launch: real content, SEO, analytics, Lighthouse and accessibility pass, custom domain
+5. Launch: real content, SEO, analytics, Lighthouse and accessibility pass, custom domain
 
 ## Contributing rules
 
 Project rules (structure, code style, performance, accessibility, what needs approval) are in [CLAUDE.md](./CLAUDE.md).
-
-## Credits
-
-Audio sources and licences will be listed in `CREDITS.md` once sounds are added.

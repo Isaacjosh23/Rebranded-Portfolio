@@ -194,7 +194,68 @@
 
   /* Stack marquee: about 36px per second, slow enough to read the chips */
   --animate-marquee: marquee 120s linear infinite;
+  /* Floating tags: each moves its own way. Durations are set per tag. */
+  --animate-drift-rise: drift-rise 6s ease-in-out infinite alternate;
+  --animate-drift-sink: drift-sink 6s ease-in-out infinite alternate;
+  --animate-drift-wander: drift-wander 9s ease-in-out infinite;
+  --animate-drift-spin: drift-spin 12s linear infinite;
+  --animate-drift-bob: drift-bob 5s ease-in-out infinite alternate; /* up and down only, for narrow gaps */
+  --animate-drift-sway: drift-sway 5s ease-in-out infinite alternate; /* small moves, for tight spots */
   --animate-blink: blink 1s steps(1, end) infinite; /* 1 Hz cursor */
+
+  @keyframes drift-rise {
+    to {
+      transform: translate(24px, -30px) rotate(14deg);
+    }
+  }
+
+  @keyframes drift-sink {
+    to {
+      transform: translate(-26px, 24px) rotate(-16deg);
+    }
+  }
+
+  @keyframes drift-wander {
+    25% {
+      transform: translate(-22px, -14px) rotate(-12deg);
+    }
+    50% {
+      transform: translate(10px, -28px) rotate(6deg);
+    }
+    75% {
+      transform: translate(24px, 10px) rotate(14deg);
+    }
+  }
+
+  @keyframes drift-spin {
+    from {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-18px) rotate(180deg);
+    }
+    to {
+      transform: translateY(0) rotate(360deg);
+    }
+  }
+
+  @keyframes drift-bob {
+    from {
+      transform: translateY(-26px) rotate(-6deg);
+    }
+    to {
+      transform: translateY(26px) rotate(6deg);
+    }
+  }
+
+  @keyframes drift-sway {
+    from {
+      transform: translate(-10px, 6px) rotate(-10deg);
+    }
+    to {
+      transform: translate(10px, -6px) rotate(10deg);
+    }
+  }
 
   @keyframes blink {
     50% {
