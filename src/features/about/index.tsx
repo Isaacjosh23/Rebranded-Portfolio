@@ -3,9 +3,10 @@ import { site } from "@/content/site";
 import FloatingTags from "@/ui/FloatingTags";
 import Hairline from "@/ui/Hairline";
 import Reveal from "@/ui/Reveal";
+import AboutCarousel from "./components/AboutCarousel";
 
-// Label on the left and the statement on the right on desktop; stacked on
-// mobile.
+// Label on the left and the swipeable About carousel on the right on desktop;
+// stacked on mobile.
 function About() {
   const { about } = site;
 
@@ -33,11 +34,8 @@ function About() {
               {about.label}
             </h2>
           </Reveal>
-          <Reveal step={1} className="flex flex-col gap-3.75 lg:max-w-190">
-            <p className="text-statement text-text">{about.statement}</p>
-            <p className="text-mono-sm text-muted font-mono">
-              {about.stackLine}
-            </p>
+          <Reveal step={1} className="min-w-0 lg:w-190">
+            <AboutCarousel />
           </Reveal>
         </div>
       </div>

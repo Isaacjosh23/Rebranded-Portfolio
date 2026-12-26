@@ -82,9 +82,37 @@ export const site = {
   },
   about: {
     label: "02 / ABOUT",
-    statement:
-      "I care about what happens after the page renders: keyboard navigation, loading and empty states, and component APIs that are easy to maintain.",
-    stackLine: "React · TypeScript · CSS · Accessibility",
+    carouselLabel: "About me",
+    swipeHint: "swipe",
+    // TODO(Joshua): slides 2 to 4 are placeholders; replace with real details.
+    slides: [
+      {
+        title: "What I care about",
+        statement:
+          "I care about what happens after the page renders: keyboard navigation, loading and empty states, and component APIs that are easy to maintain.",
+        meta: "React · TypeScript · CSS · Accessibility",
+      },
+      {
+        title: "How I work",
+        statement:
+          "I start with the markup, make it work with a keyboard, then layer on style and motion. Small pull requests, clear commit messages and a README someone else can follow.",
+        meta: "Semantic HTML · Small PRs · Docs",
+      },
+      {
+        title: "Off the clock",
+        statement:
+          "Away from the screen I'm usually listening to late-night jazz, sketching interface ideas in a notebook, or playing football with friends at the weekend.",
+        meta: "Jazz · Sketching · Football",
+      },
+      {
+        title: "Right now",
+        statement:
+          "I'm digging into animation performance and accessible motion, and looking for a frontend role where I can ship work people use every day.",
+        meta: "Open to frontend roles",
+      },
+    ],
+    slideLabel: (index: number, total: number) => `${index} of ${total}`,
+    dotLabel: (title: string) => `Show: ${title}`,
   },
   contact: {
     label: "03 / CONTACT",
