@@ -1,6 +1,8 @@
+import { workTags, workTagsSmall } from "@/content/floatingTags";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 import SectionHeading from "@/ui/SectionHeading";
+import FloatingTags from "@/ui/FloatingTags";
 import Reveal from "@/ui/Reveal";
 import ProjectCard from "./components/ProjectCard";
 
@@ -14,8 +16,18 @@ function SelectedWork() {
     <section
       id="work"
       aria-labelledby={HEADING_ID}
-      className="px-gutter lg:px-gutter-lg pb-9.25 md:px-10 lg:pb-15"
+      className="px-gutter lg:px-gutter-lg relative isolate pb-9.25 md:px-10 lg:pb-15"
     >
+      {/* Only once the outer margins are wide enough to hold a tag. */}
+      <FloatingTags
+        tags={workTags}
+        className="hidden overflow-hidden min-[1320px]:block"
+      />
+      {/* Smaller screens: beside the heading and in the side gutters. */}
+      <FloatingTags
+        tags={workTagsSmall}
+        className="overflow-hidden lg:hidden"
+      />
       <div className="max-w-content mx-auto">
         <Reveal>
           <SectionHeading
