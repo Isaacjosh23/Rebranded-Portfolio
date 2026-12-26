@@ -21,10 +21,6 @@ export function openBreakdown(slug: string) {
   hasPushedEntry = true;
 }
 
-export function switchBreakdown(slug: string) {
-  window.history.replaceState(null, "", breakdownPath(slug));
-}
-
 export function closeBreakdown() {
   if (hasPushedEntry) {
     hasPushedEntry = false;
