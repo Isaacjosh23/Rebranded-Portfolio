@@ -32,8 +32,9 @@ Only the **02 / After Hours** frames are in scope. Ignore every other design in 
 - Hero buttons: "Get in touch" is the filled pill and "Explore projects" is outlined, since contact is the priority.
 - Hero headline cursor is a thin lime bar (the ▌ block is too heavy at that size); the terminal cursor sits on the typing line and follows the text.
 - The breakdown modal shows only the project that was opened: no previous or next project buttons.
-- Faint HTML tags (`<h1>`, `</a>`, `<br />` ...) drift, spin and bob in empty space only, never over text and never in the footer: beside the hero, beside Selected work and under the About label on wide screens; in the side gutters and beside short label lines on smaller screens. Positions live in `src/content/floatingTags.ts`. Still for reduced motion.
+- Faint HTML tags (`<h1>`, `</a>`, `<br />` ...) drift, spin and bob in empty space only, never over text and never in the Contact band or footer: beside the hero, beside Selected work and under the About label on wide screens; in the side gutters and beside short label lines on smaller screens. Positions live in `src/content/floatingTags.ts`. Still for reduced motion.
 - No sound: the site has no music, interface sounds or sound toggle (Joshua's call; the PRD audio system and milestone 5 are dropped).
+- About is a swipeable carousel (native scroll-snap) of short slides, with circle indicators below and an always-visible swipe hint at the bottom-right (an arrow that draws itself in a loop, then a handwritten "swipe" in Caveat, the only use of that font). Slide copy lives in `site.about.slides`.
 - Switching theme reveals the new theme as a circle growing from the clicked toggle button out to the farthest screen corner (View Transitions API; instant for reduced motion or unsupported browsers).
 
 When the PRD and Figma disagree on looks, Figma wins. When they disagree on behaviour, the PRD wins. If something is unclear, ask instead of inventing.

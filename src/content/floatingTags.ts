@@ -114,16 +114,3 @@ export const aboutTagsSmall: readonly FloatingTag[] = [
   tagAt("<nav>", "0px", { left: "48%" }, "sway", 5, 1),
   tagAt("<b>", "0px", { left: "80%" }, "sway", 6, 3, ACCENT),
 ];
-
-// Inside the Contact label row, to the right of the label.
-export const contactLabelTagsSmall: readonly FloatingTag[] = [
-  tagAt("<form>", "0px", { left: "50%" }, "sway", 6, 2, ACCENT),
-  tagAt("</>", "0px", { left: "84%" }, "sway", 5, 4),
-];
-
-// Beside the Email button, measured from the button's own box.
-export const emailTagsSmall: readonly FloatingTag[] = [
-  tagAt("<a>", "4px", { left: "calc(100% + 36px)" }, "sway", 5, 1),
-  tagAt("@", "22px", { left: "calc(100% + 120px)" }, "spin", 9, 3, ACCENT),
-  tagAt("</a>", "8px", { left: "calc(100% + 170px)" }, "sway", 6, 4),
-];
