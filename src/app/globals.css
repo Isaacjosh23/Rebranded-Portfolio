@@ -61,6 +61,7 @@
   /* Fonts: font-sans (Inter), font-mono (IBM Plex Mono) */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-hand: var(--font-caveat), cursive; /* swipe hint only */
 }
 
 @theme {
@@ -100,6 +101,9 @@
   --text-statement--line-height: 1.3;
   --text-statement--letter-spacing: -0.03em;
   --text-statement--font-weight: 500;
+
+  --text-hand: 1.375rem; /* 22, handwritten swipe hint */
+  --text-hand--line-height: 1;
 
   --text-lead: clamp(1rem, 0.95rem + 0.22vw, 1.125rem); /* 16 → 18 */
   --text-lead--line-height: 1.5;
@@ -201,6 +205,11 @@
   --animate-drift-spin: drift-spin 12s linear infinite;
   --animate-drift-bob: drift-bob 5s ease-in-out infinite alternate; /* up and down only, for narrow gaps */
   --animate-drift-sway: drift-sway 5s ease-in-out infinite alternate; /* small moves, for tight spots */
+  /* About carousel hint: the arrow draws itself, holds, fades, repeats.
+     Linear timing; the easing would stretch the 9 s cycle's short steps. */
+  --animate-arrow-draw: arrow-draw 9s linear infinite;
+  --animate-arrow-head: arrow-head 9s linear infinite;
+  --animate-hand-write: hand-write 9s linear infinite;
   --animate-blink: blink 1s steps(1, end) infinite; /* 1 Hz cursor */
 
   @keyframes drift-rise {
@@ -254,6 +263,62 @@
     }
     to {
       transform: translate(10px, -6px) rotate(10deg);
+    }
+  }
+
+  /* One 9 s loop: draw (about 1.9 s), hold about 5 s, fade, stay gone 2 s. */
+  @keyframes arrow-draw {
+    0% {
+      stroke-dashoffset: 1;
+      opacity: 1;
+    }
+    11%,
+    75% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    78%,
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+
+  @keyframes arrow-head {
+    0%,
+    11% {
+      stroke-dashoffset: 1;
+      opacity: 1;
+    }
+    14.5%,
+    75% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    78%,
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+
+  /* The word appears left to right, as if written, after the arrow. The
+     clip reaches past the box so Caveat's overhanging letters aren't cut. */
+  @keyframes hand-write {
+    0%,
+    14.5% {
+      clip-path: inset(-30% 100% -30% 0);
+      opacity: 1;
+    }
+    21%,
+    75% {
+      clip-path: inset(-30% -30% -30% 0);
+      opacity: 1;
+    }
+    78%,
+    100% {
+      clip-path: inset(-30% -30% -30% 0);
+      opacity: 0;
     }
   }
 

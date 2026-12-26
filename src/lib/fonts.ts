@@ -31,3 +31,14 @@ export const plexMono = localFont({
   variable: "--font-plex-mono",
   preload: true,
 });
+
+// Caveat, a handwritten face, used only for the About carousel's swipe hint.
+// Not preloaded: it sits below the first screen.
+export const caveat = localFont({
+  src: "../../node_modules/@fontsource/caveat/files/caveat-latin-600-normal.woff2",
+  weight: "600",
+  style: "normal",
+  display: "swap",
+  variable: "--font-caveat",
+  preload: false,
+});
