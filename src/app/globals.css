@@ -210,6 +210,7 @@
   --animate-arrow-draw: arrow-draw 9s linear infinite;
   --animate-arrow-head: arrow-head 9s linear infinite;
   --animate-hand-write: hand-write 9s linear infinite;
+  --animate-disc: spin 3s linear infinite; /* music player record */
   --animate-blink: blink 1s steps(1, end) infinite; /* 1 Hz cursor */
 
   @keyframes drift-rise {

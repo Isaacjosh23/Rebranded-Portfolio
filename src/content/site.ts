@@ -132,6 +132,16 @@ export const site = {
       },
     ],
   },
+  music: {
+    regionLabel: "Music player",
+    openLabel: "Open music player",
+    closeLabel: "Close music player",
+    playLabel: "Play",
+    pauseLabel: "Pause",
+    previousLabel: "Previous song",
+    nextLabel: "Next song",
+    nowPlaying: (title: string, artist: string) => `${title} by ${artist}`,
+  },
   breakdown: {
     tag: "SHELL",
     fileName: "breakdown.md",
