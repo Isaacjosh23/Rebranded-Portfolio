@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Track } from "@/content/playlist";
 import { shuffledOrder } from "./shuffle";
 
-const VOLUME = 0.2; // soft background level
+const VOLUME = 0.1; // soft background level
 const START_EVENTS = ["pointerdown", "keydown", "touchstart"] as const;
 
 // One <audio> element playing a shuffled playlist at a low volume. It tries
